@@ -748,9 +748,8 @@ if (savedDataUrl) {
       const s = STORY[id];
       document.getElementById("eyebrow").textContent = s.eyebrow;
       document.getElementById("subtitle").textContent = s.title;
-      document.getElementById("grid").innerHTML = s.panels
-        .filter(p => IMAGES[p.id])
-        .map(p => '<div class="panel-card"><img src="' + IMAGES[p.id] + '" alt="' + p.file + '" /></div>')
+     document.getElementById("grid").innerHTML = s.panels
+        .map(p => '<div class="panel-card"><img src="' + (IMAGES[p.id] || ('images/' + p.file)) + '" alt="' + p.file + '" /></div>')
         .join("");
       document.getElementById("story").innerHTML = s.paragraphs.map(p => "<p>" + p + "</p>").join("") +
         (s.ending ? '<div class="ending-badge">&starf; ' + s.ending + ' &starf;</div>' : "");
