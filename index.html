@@ -610,17 +610,26 @@
         const slot = document.createElement("div");
         slot.className = "image-slot";
 
-        if (savedDataUrl) {
-          const img = document.createElement("img");
-          img.src = savedDataUrl;
-          img.alt = panel.file;
-          slot.appendChild(img);
-        } else {
-          const ph = document.createElement("div");
-          ph.className = "slot-placeholder";
-          ph.innerHTML = `<span class="slot-filename">${panel.file}</span><span>Drop or upload image</span>`;
-          slot.appendChild(ph);
-        }
+      const folderPath = `images/${panel.file}`;
+const img = document.createElement("img");
+img.alt = panel.file;
+
+if (savedDataUrl) {
+  img.src = savedDataUrl;
+  slot.appendChild(img);
+} else {
+  // Try loading from the local images/ folder first
+  img.src = folderPath;
+  img.onerror = () => {
+    // If not found in images/, fall back to the upload placeholder
+    img.remove();
+    const ph = document.createElement("div");
+    ph.className = "slot-placeholder";
+    ph.innerHTML = `<span class="slot-filename">${folderPath}</span><span>Not found in folder — upload image</span>`;
+    slot.appendChild(ph);
+  };
+  slot.appendChild(img);
+}
 
         const controls = document.createElement("div");
         controls.className = "panel-controls";
